@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Waiter{% endblock %}
+
+{% block body %}
+    <h1>Edit Waiter</h1>
+
+    {{ include('waiter/_form.html.twig', {'button_label': 'Update'}) }}
+
+    <a href="{{ path('app_waiter_index') }}">back to list</a>
+
+    {{ include('waiter/_delete_form.html.twig') }}
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New Waiter{% endblock %}
+
+{% block body %}
+    <h1>Create new Waiter</h1>
+
+    {{ include('waiter/_form.html.twig') }}
+
+    <a href="{{ path('app_waiter_index') }}">back to list</a>
+{% endblock %}

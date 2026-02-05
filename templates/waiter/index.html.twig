@@ -1,0 +1,49 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Waiter index{% endblock %}
+
+{% block body %}
+    <h1>Waiter index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Surname</th>
+                <th>Dni</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>Contract_date</th>
+                <th>Turn</th>
+                <th>Active</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for waiter in waiters %}
+            <tr>
+                <td>{{ waiter.id }}</td>
+                <td>{{ waiter.name }}</td>
+                <td>{{ waiter.surname }}</td>
+                <td>{{ waiter.dni }}</td>
+                <td>{{ waiter.phone }}</td>
+                <td>{{ waiter.email }}</td>
+                <td>{{ waiter.contractDate ? waiter.contractDate|date('Y-m-d') : '' }}</td>
+                <td>{{ waiter.turn }}</td>
+                <td>{{ waiter.active }}</td>
+                <td>
+                    <a href="{{ path('app_waiter_show', {'id': waiter.id}) }}">show</a>
+                    <a href="{{ path('app_waiter_edit', {'id': waiter.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="10">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_waiter_new') }}">Create new</a>
+{% endblock %}
